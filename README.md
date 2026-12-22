@@ -2,42 +2,51 @@
 
 # 유도영 · 백엔드 개발자
 
-사용자의 행동이 데이터베이스에 어떻게 기록되고, 다음 화면에 어떤 결과로 돌아오는지에 관심이 많습니다. Python과 FastAPI로 여행 커뮤니티를 만들며 일정 공유부터 댓글과 추천까지 구현했습니다.
+**여행 계획을 공유할 때 후기 게시글을 잘못 조회하던 SQL을 수정했습니다.** 또 여행 후기에서는 원댓글을 삭제해도 다른 사람이 남긴 답글이 제자리에 남도록 삭제 방식을 설계했습니다.
 
-**[FLOWER 프로젝트](https://github.com/doyoung1011/Flower_team_dy)**　·　[백엔드 코드](https://github.com/doyoung1011/Flower_team_dy/blob/HEAD/router/board_router.py)　·　[GitHub 프로필](https://github.com/doyoung1011)
+두 문제 모두 여러 사용자가 같은 데이터를 읽고 쓰는 여행 커뮤니티에서 만났습니다. 어떤 데이터를 조회해야 하는지, 삭제 후에도 어떤 관계가 남아야 하는지를 기준으로 코드를 작성했습니다.
 
-## 🌺 FLOWER · 여행 계획에서 후기까지
+## 🌺 FLOWER · AI 여행 추천 및 일정 관리 서비스
 
-**4인 팀 프로젝트**　/　AI 여행 추천 및 일정 관리 서비스　/　**커뮤니티 백엔드 담당**
+4인 팀에서 **커뮤니티 백엔드**를 맡아 자유게시판, 여행 계획 공유, 여행 후기를 개발했습니다.
 
-여행을 마친 사용자가 후기를 쓸 때, 이미 저장한 방문 장소를 다시 입력해야 할까요? FLOWER에서는 **완료한 일정을 선택하면 방문 장소가 후기의 해시태그로 이어지도록** 구현했습니다.
+[프로젝트 소개](https://github.com/doyoung1011/Flower_team_dy#readme)　·　[게시판 백엔드 코드](https://github.com/doyoung1011/Flower_team_dy/blob/HEAD/router/board_router.py)　·　[GitHub 프로필](https://github.com/doyoung1011)
 
-### 여행 일정이 후기가 되는 과정
+### 01　트러블슈팅 · 여행 계획을 공유할 때 왜 후기 글을 조회했을까?
 
-| 단계 | 백엔드에서 처리한 일 |
-| :--- | :--- |
-| **01　일정 선택** | 로그인한 사용자가 여행을 마친 일정만 조회해 [후기 작성 화면](https://github.com/doyoung1011/Flower_team_dy/blob/HEAD/router/board_router.py#L2427-L2524)에 전달했습니다. |
-| **02　후기 등록** | 선택한 일정의 방문 장소를 조회하고 장소명을 해시태그로 만들어 [후기 본문에 반영했습니다](https://github.com/doyoung1011/Flower_team_dy/blob/HEAD/router/board_router.py#L2525-L2722). |
-| **03　일정 확인** | 독자가 후기에서 여행 경로를 살펴볼 수 있도록 [일정 상세 조회 기능](https://github.com/doyoung1011/Flower_team_dy/blob/HEAD/router/board_router.py#L3889)을 구현했습니다. |
+**여행 계획 등록 함수의 조회 조건을 `REVIEW`에서 `PLAN`으로 바꿔, 일정 정보를 가져올 때 계획 공유 글만 참조하도록 수정했습니다.**
 
-### 직접 구현한 백엔드 로직
+여행 계획과 후기는 같은 `board_posts` 테이블에 저장됩니다. 한 사용자가 같은 여행에 대해 계획과 후기를 모두 쓸 수 있어, 작성자와 여행 일정이 일치해도 글의 종류는 다를 수 있습니다.
 
-**추천 버튼을 두 번 누르면 어떻게 될까?**  
-사용자별 반응 이력을 조회해 처음 누르면 추가하고, 같은 버튼을 다시 누르면 취소하고, 반대 버튼을 누르면 기존 선택을 변경했습니다. 각 경우에 맞춰 게시글의 추천·비추천 수도 함께 조정했습니다. [반응 처리 코드 ↗](https://github.com/doyoung1011/Flower_team_dy/blob/HEAD/router/board_router.py#L3302-L3696)
+`plan_share()`에서 게시글과 여행 일정표를 연결하는 SQL을 확인해 보니, 게시판 유형이 후기로 지정돼 있었습니다. 이 조건에서는 해당 일정에 계획 글만 있으면 조회 결과가 비고, 후기까지 있으면 후기 글이 선택됩니다.
 
-**댓글과 답글을 어떻게 묶어 보여줄까?**  
-부모 댓글 ID로 답글 관계를 기록하고, SQL의 재귀 CTE로 원댓글에서 답글까지 따라가며 조회했습니다. [댓글 조회 SQL ↗](https://github.com/doyoung1011/Flower_team_dy/blob/HEAD/router/board_router.py#L2160-L2200)
+```diff
+- WHERE board_type = 'REVIEW'
++ WHERE board_type = 'PLAN'
+  AND bp.plan_code = :plan_code
+  AND bp.user_code = :user_code
+```
 
-**세 게시판에서 공통으로 쓰는 데이터는 어떻게 관리할까?**  
-자유게시판, 여행 계획, 여행 후기를 하나의 `board_posts` 테이블에 저장했습니다. `board_type`으로 게시판을 구분하고, 목록 조회에는 공개 범위와 검색 조건, 페이지네이션을 적용했습니다. [게시글 조회 코드 ↗](https://github.com/doyoung1011/Flower_team_dy/blob/HEAD/router/board_router.py#L30-L121)
+이 사례에서 중요한 테스트 조건은 **같은 사용자가 같은 일정으로 두 종류의 글을 모두 작성한 경우**입니다. 조회 결과가 존재하는지만 확인하면 잘못된 글을 가져와도 놓칠 수 있습니다.
 
-## 사용 기술
+[수정 전후 코드 보기 ↗](https://github.com/doyoung1011/Flower_team_dy/commit/655af481bddcc22da349153fcacc68fe7d0f4f37)
 
-| 분야 | 프로젝트에서 사용한 기술 |
-| --- | --- |
-| API 개발 | Python · FastAPI |
-| 데이터 저장과 조회 | MariaDB · SQL · SQLAlchemy · SQLModel |
-| 화면 연동 | Jinja2 · JavaScript · HTML · CSS |
-| 협업 | Git · GitHub |
+### 02　설계 결정 · 원댓글을 지워도 답글은 어떻게 남길까?
 
-[**FLOWER에서 맡은 기능과 구현 과정 더 보기 →**](https://github.com/doyoung1011/Flower_team_dy#readme)
+**답글이 있는 원댓글은 본문만 바꾸고, 답글이 없는 댓글은 행을 삭제하도록 구현했습니다.**
+
+여행 후기의 답글은 부모 댓글 ID를 참조합니다. 원댓글 행을 지우면 답글을 화면에 표시할 때 대화의 시작점을 잃을 수 있습니다. 그래서 삭제 요청이 들어오면 먼저 해당 댓글을 부모로 참조하는 답글이 있는지 조회합니다.
+
+| 삭제 시점 | 서버 처리 | 결과 |
+| --- | --- | --- |
+| 답글이 있음 | `UPDATE`로 본문을 ‘삭제된 댓글입니다.’로 교체 | 원댓글 ID와 답글의 연결 유지 |
+| 답글이 없음 | `DELETE`로 해당 행 삭제 | 빈 댓글을 남기지 않음 |
+
+두 경우 모두 SQL 조건에 댓글 ID, 게시글 ID, 로그인한 사용자 ID를 포함해 **해당 게시글에서 본인이 쓴 댓글만** 변경하도록 했습니다.
+
+[댓글 삭제 구현 커밋 ↗](https://github.com/doyoung1011/Flower_team_dy/commit/6867b49a8befb291a963c6fc83a710e3fdb4d2ac)　·　[삭제 함수 보기 ↗](https://github.com/doyoung1011/Flower_team_dy/blob/HEAD/router/board_router.py#L2273-L2350)
+
+---
+
+**사용 기술**　Python · FastAPI · MariaDB · SQLModel · SQLAlchemy  
+**더 보기**　[여행 일정과 후기 연동, 추천 상태 처리 등 전체 기여 내역](https://github.com/doyoung1011/Flower_team_dy#readme)
