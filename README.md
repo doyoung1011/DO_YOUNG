@@ -1,37 +1,85 @@
 ![유도영 · 백엔드 개발자](assets/profile.svg)
 
-# 유도영 · 백엔드 개발자
+# 유도영 | Backend Developer
 
-**여행 후기에서 일정이 보이도록 게시글과 일정 데이터를 연결하고, 여행 계획 공유 시 후기를 잘못 조회하던 SQL을 수정했습니다.** Python과 FastAPI로 여행 커뮤니티와 채용 정보 서비스를 개발했습니다.
+Python과 FastAPI를 중심으로 웹 서비스를 개발하고 있습니다.  
+팀 프로젝트를 통해 **외부 API 연동, 데이터베이스 기반 CRUD, 사용자 권한 처리, 데이터 조회 및 검색**을 경험했습니다. 오류가 발생하면 로그와 출력값을 먼저 확인하고 데이터의 흐름을 따라 원인을 찾으려고 노력합니다.
 
-**휴먼교육센터 국비지원 교육과정** · 2026.06.22 ~ 2026.12.22 (6개월)
+[GitHub 프로필](https://github.com/doyoung1011) · [학습 기록](https://github.com/doyoung1011/Humancenter)
 
-## 🌺 FLOWER - AI Agent 기반 여행 추천 및 일정 관리 서비스
+## Tech Stack
 
-| 구분 | 내용 |
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white)
+![Elasticsearch](https://img.shields.io/badge/Elasticsearch-005571?style=flat-square&logo=elasticsearch&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+
+| 영역 | 프로젝트에서 사용한 기술 |
 | --- | --- |
-| 진행 기관 | 휴먼교육센터 |
-| 프로젝트 기간 | 2026.11.16 ~ 2026.12.17 |
-| 팀 구성 | 4인 팀 |
-| 담당 | 커뮤니티 백엔드 · AI 고객센터 |
+| Backend | Python, FastAPI, REST API |
+| Database & Search | MariaDB, SQL, SQLModel, SQLAlchemy, Elasticsearch |
+| Frontend | HTML, CSS, JavaScript, Jinja2 |
+| API & Tools | OpenAI API, ALIO API, Git, GitHub, DBeaver, Swagger UI |
 
-[프로젝트 소개](https://github.com/doyoung1011/Flower_team_dy#readme)　·　[게시판 백엔드 코드](https://github.com/doyoung1011/Flower_team_dy/blob/HEAD/router/board_router.py)　·　[GitHub 프로필](https://github.com/doyoung1011)
+## Team Projects
 
-### 01　여행 후기에서 연결된 일정을 조회하도록 SQL을 구성했습니다
+| 구분 | 프로젝트 | 개발 기간 | 인원 | 개인 역할 |
+| --- | --- | --- | --- | --- |
+| 3차 | [FLOWER](#3차-프로젝트--flower) | 2026.11.16 ~ 2026.12.17 | 4명 | 커뮤니티 백엔드 · AI 고객센터 |
+| 2차 | [CRuDeR](#2차-프로젝트--cruder) | 2026.09.28 ~ 2026.10.21 | 4명 | 팀장 · 백엔드 개발 |
 
-후기 본문만 조회하면 여행자가 어느 날 어떤 장소를 방문했는지 알 수 없었습니다. ERD에서 게시글과 여행 일정의 관계를 따라가며 **후기와 일정을 연결하는 키가 `plan_code`라는 점**을 확인했습니다.
+---
 
-게시글에서 여행 계획을 찾고, 같은 계획에 속한 세부 일정과 방문 장소를 SQL `JOIN`으로 조회했습니다. 이 쿼리를 FastAPI의 후기 일정 조회 함수에 적용해 후기에서 날짜별 방문 장소를 확인할 수 있도록 했습니다.
+## 3차 프로젝트 — FLOWER
 
-[후기와 여행 일정을 연결한 코드 ↗](https://github.com/doyoung1011/Flower_team_dy/blob/HEAD/router/board_router.py#L3889-L4062)
+**AI Agent 기반 여행 추천 및 일정 관리 서비스**
 
-### 02　여행 계획 공유 시 후기를 잘못 조회하던 조건을 수정했습니다
+사용자 맞춤 여행 추천, 일정 관리, 여행 커뮤니티를 제공하는 팀 웹 서비스입니다.
 
-**여행 계획 등록 함수의 조회 조건을 `REVIEW`에서 `PLAN`으로 바꿔, 일정 정보를 가져올 때 계획 공유 글만 참조하도록 수정했습니다.**
+| 항목 | 내용 |
+| --- | --- |
+| 개발 기간 | 2026.11.16 ~ 2026.12.17 |
+| 개발 인원 | 4명 |
+| 담당 기능 | 자유게시판, 여행 계획 공유, 여행 후기, AI 고객센터 |
+| 주요 기술 | Python, FastAPI, MariaDB, SQLAlchemy, Jinja2, JavaScript, OpenAI API |
 
-여행 계획과 후기는 같은 `board_posts` 테이블에 저장됩니다. 한 사용자가 같은 여행에 대해 계획과 후기를 모두 쓸 수 있어, 작성자와 여행 일정이 일치해도 글의 종류는 다를 수 있습니다.
+[개인 프로젝트 저장소 ↗](https://github.com/doyoung1011/Flower_team_dy) · [게시판 라우터 코드 ↗](https://github.com/doyoung1011/Flower_team_dy/blob/work/%EB%8F%84%EC%98%81/router/board_router.py)
 
-`plan_share()`에서 게시글과 여행 일정표를 연결하는 SQL을 확인해 보니, 게시판 유형이 후기로 지정돼 있었습니다. 이 조건에서는 해당 일정에 계획 글만 있으면 조회 결과가 비고, 후기까지 있으면 후기 글이 선택됩니다.
+### 내가 수행한 업무
+
+| 담당 영역 | 주요 구현 |
+| --- | --- |
+| 자유게시판 | CRUD, 검색·정렬·페이지네이션, 작성자 권한, 첨부파일, 임시저장 |
+| 여행 계획 공유 | 저장된 여행 계획 연동, 일정 조회, 게시글 CRUD 및 태그 |
+| 여행 후기 | 완료된 여행 계획 조회, 후기와 일정 연동, 게시글 CRUD |
+| 공통 커뮤니티 | 댓글·대댓글, 북마크, 추천·비추천, 신고 기능 |
+| AI 고객센터 | DB 기반 FAQ 조회 및 OpenAI API 상담 기능 |
+
+### 핵심 구현 및 문제 해결
+
+**공통 게시글 테이블로 세 게시판 구분**
+
+`board_posts.board_type`의 FREE, PLAN, REVIEW 값을 기준으로 게시판을 구분했습니다. 공개 여부와 검색 조건을 목록 조회에 반영하고 COUNT 쿼리로 페이지 수를 계산했습니다.
+
+[목록 조회 코드 ↗](https://github.com/doyoung1011/Flower_team_dy/blob/work/%EB%8F%84%EC%98%81/router/board_router.py#L30-L121)
+
+**여행 후기와 일정 데이터 연동**
+
+후기에서 날짜별 방문 장소를 표시하려면 여러 테이블에 분산된 데이터가 필요했습니다. ERD와 외래키를 확인하고 여행 계획 식별자 `plan_code`를 기준으로 JOIN문을 구성해 방문 일정·장소 정보를 화면에 전달했습니다.
+
+```text
+게시글 (plan_code)
+    └─ 여행 계획
+        └─ 세부 일정
+            └─ 방문 장소 → Jinja2 화면
+```
+
+[일정 조회 코드 ↗](https://github.com/doyoung1011/Flower_team_dy/blob/work/%EB%8F%84%EC%98%81/router/board_router.py#L3889-L4062)
+
+**여행 계획 공유 시 후기 조회 조건 수정**
+
+계획과 후기가 같은 테이블에 저장되므로 작성자와 일정이 같아도 게시판 유형을 구분해야 합니다. 계획 공유 함수에서 잘못 지정된 조회 조건을 다음과 같이 수정했습니다.
 
 ```diff
 - WHERE board_type = 'REVIEW'
@@ -40,41 +88,73 @@
   AND bp.user_code = :user_code
 ```
 
-이 사례에서 중요한 테스트 조건은 **같은 사용자가 같은 일정으로 두 종류의 글을 모두 작성한 경우**입니다. 조회 결과가 존재하는지만 확인하면 잘못된 글을 가져와도 놓칠 수 있습니다.
+[수정 커밋 ↗](https://github.com/doyoung1011/Flower_team_dy/commit/655af481bddcc22da349153fcacc68fe7d0f4f37)
 
-[수정 전후 코드 보기 ↗](https://github.com/doyoung1011/Flower_team_dy/commit/655af481bddcc22da349153fcacc68fe7d0f4f37)
+**댓글·대댓글 계층 조회 및 삭제**
 
-### 03　설계 결정 · 원댓글을 지워도 답글은 어떻게 남길까?
+부모 댓글 식별자와 재귀 CTE를 활용해 댓글을 계층적으로 조회했습니다. 답글이 있는 원댓글은 본문을 삭제 안내 문구로 변경하고, 답글이 없는 댓글은 행을 삭제하도록 처리했습니다.
 
-**답글이 있는 원댓글은 본문만 바꾸고, 답글이 없는 댓글은 행을 삭제하도록 구현했습니다.**
+[계층 조회 ↗](https://github.com/doyoung1011/Flower_team_dy/blob/work/%EB%8F%84%EC%98%81/router/board_router.py#L205-L255) · [삭제 구현 커밋 ↗](https://github.com/doyoung1011/Flower_team_dy/commit/6867b49a8befb291a963c6fc83a710e3fdb4d2ac)
 
-여행 후기의 답글은 부모 댓글 ID를 참조합니다. 원댓글 행을 지우면 답글을 화면에 표시할 때 대화의 시작점을 잃을 수 있습니다. 그래서 삭제 요청이 들어오면 먼저 해당 댓글을 부모로 참조하는 답글이 있는지 조회합니다.
+**추천·비추천 상태 처리**
 
-| 삭제 시점 | 서버 처리 | 결과 |
+| 기존 상태 | 사용자 동작 | DB 처리 |
 | --- | --- | --- |
-| 답글이 있음 | `UPDATE`로 본문을 ‘삭제된 댓글입니다.’로 교체 | 원댓글 ID와 답글의 연결 유지 |
-| 답글이 없음 | `DELETE`로 해당 행 삭제 | 빈 댓글을 남기지 않음 |
+| 반응 없음 | 추천 또는 비추천 | INSERT |
+| 동일한 반응 | 재선택 | DELETE |
+| 반대 반응 | 선택 변경 | UPDATE |
 
-두 경우 모두 SQL 조건에 댓글 ID, 게시글 ID, 로그인한 사용자 ID를 포함해 **해당 게시글에서 본인이 쓴 댓글만** 변경하도록 했습니다.
+사용자별 반응 이력과 게시글의 집계 값을 함께 변경하도록 구현했습니다.
 
-[댓글 삭제 구현 커밋 ↗](https://github.com/doyoung1011/Flower_team_dy/commit/6867b49a8befb291a963c6fc83a710e3fdb4d2ac)　·　[삭제 함수 보기 ↗](https://github.com/doyoung1011/Flower_team_dy/blob/HEAD/router/board_router.py#L2273-L2350)
+[추천 처리 코드 ↗](https://github.com/doyoung1011/Flower_team_dy/blob/work/%EB%8F%84%EC%98%81/router/board_router.py#L3302-L3494)
 
 ---
 
-**사용 기술**　Python · FastAPI · MariaDB · SQLModel · SQLAlchemy  
-**더 보기**　[여행 일정과 후기 연동, 추천 상태 처리 등 전체 기여 내역](https://github.com/doyoung1011/Flower_team_dy#readme)
+## 2차 프로젝트 — CRuDeR
 
-## 취업 할래말래 - 채용 정보 제공 웹 서비스
+**취업 할래말래 | 공공기관 채용 정보 제공 웹 서비스**
 
-| 구분 | 내용 |
+ALIO 공공데이터 API를 활용해 채용공고를 수집하고 공고 조회와 검색 기능을 제공하는 팀 웹 서비스입니다.
+
+| 항목 | 내용 |
 | --- | --- |
-| 진행 기관 | 휴먼교육센터 |
-| 프로젝트 기간 | 2026.09.28 ~ 2026.10.21 |
-| 팀 구성 | 4인 팀 |
-| 담당 | 팀장 · 백엔드 개발 |
+| 개발 기간 | 2026.09.28 ~ 2026.10.21 |
+| 개발 인원 | 4명 |
+| 담당 역할 | 팀장 · 백엔드 개발 |
+| 주요 기술 | Python, FastAPI, MariaDB, Elasticsearch, Jinja2, JavaScript |
 
-**ALIO에서 받은 채용공고를 MariaDB에 저장해 메인 화면에 표시하고, Elasticsearch에 임베딩을 저장해 키워드와 벡터 검색을 지원했습니다.**
+[개인 저장소 ↗](https://github.com/doyoung1011/cruder) · [팀 프로젝트 원본 ↗](https://github.com/mikuchan1004/cruder)
 
-외부 API에서 가져온 공고를 화면에 표시하려면 수집 결과가 어디까지 전달됐는지 확인할 수 있어야 했습니다. FastAPI에서 ALIO를 호출한 뒤 Swagger UI로 응답을 먼저 확인했습니다. 이어서 MariaDB에 저장한 공고 원문을 조회해 메인 화면에 연결했습니다.
+### 내가 수행한 업무
 
-팀장으로서 프로젝트 주제를 제안하고 팀원별 역할과 개발 일정을 조율했습니다.
+- 프로젝트 주제 제안, 팀원별 역할 분담 및 일정 조율
+- 기존 설계안을 참고한 ERD 및 DTO 작성·수정 참여
+- 로그인, 회원가입, 메인 페이지 구현
+- 채용공고 목록 조회, 검색 및 페이지네이션 구현
+- 팀원과 함께 ALIO API 연동 및 공고 데이터 저장·조회 구현
+- Elasticsearch 인덱스 및 검색용 임베딩 데이터 저장
+
+### 핵심 구현 및 문제 해결
+
+**외부 API 데이터가 웹 화면에 전달되는 흐름 구현**
+
+ALIO에서 받은 공고 데이터를 서비스에서 어떻게 활용할지 고민했습니다. Swagger UI에서 API 응답과 수집 결과를 확인했고, 진행 중인 공고 데이터를 MariaDB에 저장해 웹 페이지에서 조회하도록 구성했습니다. 검색을 위한 임베딩 데이터는 Elasticsearch에 저장하는 방식으로 구분했습니다.
+
+```text
+ALIO 공공데이터 API
+        │
+        ▼
+FastAPI · 공고 데이터 가공
+        ├── MariaDB ────────── 웹 목록 조회
+        └── Elasticsearch ─── 검색용 임베딩 저장
+```
+
+[회원 인증 코드 ↗](https://github.com/doyoung1011/cruder/blob/main/router/auth_router.py) · [공고 조회 코드 ↗](https://github.com/doyoung1011/cruder/blob/main/router/jobs_router.py) · [임베딩 코드 (팀 원본) ↗](https://github.com/mikuchan1004/cruder/blob/main/router/GPT_embedding.py)
+
+---
+
+## Education & Learning
+
+- 남서울대학교 컴퓨터소프트웨어학과 졸업
+- 휴먼교육센터 국비지원 개발 교육과정 | 2026.06.22 ~ 2026.12.22 (6개월)
+- [Humancenter](https://github.com/doyoung1011/Humancenter) — Python, FastAPI, SQL, JavaScript 및 교육과정 실습 기록
